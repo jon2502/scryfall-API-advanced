@@ -123,14 +123,13 @@ function DisplayInfo(cardData, symbolMap, jsonData){
     /*check if the data for the cards contains card faces to check if its either a doublefaced card or a split card.*/
     const card = `
             ${'card_faces' in cardData ? `
-            <section id="cardbox">${'split' == cardData.layout ? `
-            <img id="singlecard" src=${cardData.image_uris.normal}>
-        `:`<div class="doublefacedcard" id="singlecard">
+            <section id="cardbox">${cardData.card_faces[0].image_uris != null && cardData.card_faces[1].image_uris != null ? `
+                <div class="doublefacedcard" id="singlecard">
                     <img class="overlayfrontFace" src=${cardData.card_faces[0].image_uris.normal}>
                     <img class="overlaybackSide" src=${cardData.card_faces[1].image_uris.normal}>
                 </div>
                 <button class="flipbtn" id="modalflip">flip</button>
-            `}
+        `:` <img id="singlecard" src=${cardData.image_uris.normal}>`}
             </section>
             <section id="textbox">
                 <div id="frontFaceText">

@@ -126,7 +126,7 @@ async function CreateInfoPage(cardData){
     Info.id = "cardInfo"
     Info.innerHTML= Display.DisplayInfo(cardData, symbolMap, Data)
     modal.append(Info)
-    if (cardData.card_faces[0].image_uris != null && cardData.card_faces[1].image_uris != null){
+    if ('card_faces' in cardData && cardData.card_faces[0].image_uris != null && cardData.card_faces[1].image_uris != null){
         var modalbtn = document.getElementById("modalflip")
         modalbtn.addEventListener("click", function(){
             var card = modalbtn.parentElement.children[0]
